@@ -1,5 +1,6 @@
 "use client";
 
+import { featureFlags } from "@/config/featureFlags";
 import Link from "next/link";
 import Image from "next/image";
 import { ShoppingBag } from "lucide-react";
@@ -90,11 +91,17 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-[13px] font-semibold text-white">
-              {product.puntosFit}{" "}
-              <span className="text-primary text-[11px] font-medium">pts</span>
-            </p>
-            <p className="text-[11px] text-gray-500 mt-0.5">{formatCurrency(product.price)}</p>
+            {featureFlags.fitpointsPayment ? (
+              <>
+                <p className="text-[13px] font-semibold text-white">
+                  {product.puntosFit}{" "}
+                  <span className="text-primary text-[11px] font-medium">pts</span>
+                </p>
+                <p className="text-[11px] text-gray-500 mt-0.5">{formatCurrency(product.price)}</p>
+              </>
+            ) : (
+              <p className="text-[13px] font-semibold text-white">{formatCurrency(product.price)}</p>
+            )}
           </div>
 
           {/* Color swatches */}

@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Filter, SlidersHorizontal, X, Zap } from "lucide-react";
 import ProductGrid from "@/components/product/ProductGrid";
+import { featureFlags } from "@/config/featureFlags";
 import PuntosBalanceBanner from "@/components/layout/PuntosBalanceBanner";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getProducts, searchProducts, getProductsByCategory } from "@/data/products";
@@ -136,7 +137,7 @@ function ProductsContent() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10">
-        <PuntosBalanceBanner size="lg" className="mb-8" />
+        {featureFlags.fitpointsPayment && <PuntosBalanceBanner size="lg" className="mb-8" />}
 
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Mobile filter button */}

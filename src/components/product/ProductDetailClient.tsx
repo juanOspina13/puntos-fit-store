@@ -7,6 +7,7 @@ import { ShoppingCart, Heart, Minus, Plus, ChevronRight, ChevronLeft } from "luc
 import { getProductById, getProducts } from "@/data/products";
 import { useCart } from "@/context/CartContext";
 import ProductGrid from "@/components/product/ProductGrid";
+import { featureFlags } from "@/config/featureFlags";
 import PuntosBalanceBanner from "@/components/layout/PuntosBalanceBanner";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { formatCurrency } from "@/lib/format";
@@ -149,7 +150,7 @@ export default function ProductDetailClient({ productId }: ProductDetailClientPr
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <PuntosBalanceBanner size="lg" className="mb-8" />
+        {featureFlags.fitpointsPayment && <PuntosBalanceBanner size="lg" className="mb-8" />}
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Image gallery */}
@@ -213,7 +214,7 @@ export default function ProductDetailClient({ productId }: ProductDetailClientPr
 
             <div className="flex items-baseline gap-3">
               <span className="text-3xl font-bold text-white">
-                {product.puntosFit} Puntos Fit / {formatCurrency(product.price)}
+                {featureFlags.fitpointsPayment && `${product.puntosFit} Puntos Fit / `}{formatCurrency(product.price)}
               </span>
             </div>
 

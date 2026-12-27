@@ -79,7 +79,7 @@ export default function CheckoutPage() {
                   parts.push(item.product.subcategory ?? item.product.category);
                 if (item.selectedSize) parts.push(`Talla: ${item.selectedSize}`);
                 if (item.selectedColor) parts.push(`Color: ${item.selectedColor}`);
-                parts.push(`${item.product.puntosFit * item.quantity} Puntos Fit`);
+                if (featureFlags.fitpointsPayment) parts.push(`${item.product.puntosFit * item.quantity} Puntos Fit`);
 
                 return {
                   title: item.product.name,
