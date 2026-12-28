@@ -12,14 +12,14 @@ export default function Footer() {
           <div>
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <div className="w-10 h-10 bg-[#cee741] rounded-lg flex items-center justify-center">
-                <span className="text-gray-900 font-bold text-xl">PF</span>
+                <span className="text-gray-900 font-bold text-xl">TF</span>
               </div>
-              <span className="text-xl font-bold text-white">Puntos Fit Store</span>
+              <span className="text-xl font-bold text-white">Tienda Fit</span>
             </Link>
             <p className="text-gray-400 mb-6">
               {featureFlags.packages 
                 ? "Paquetes mensuales de suplementos por objetivo. Resultados reales en 90 días, sin adivinar que tomar."
-                : "Canjea tus puntos de Gym Connect por suplementos de calidad que impulsen tu transformación."
+                : "Suplementos, ropa y accesorios de calidad que impulsen tu transformación."
               }
             </p>
             <div className="flex space-x-4">
@@ -81,7 +81,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a 
-                  href="https://wa.me/573169847703?text=Hola,%20me%20gustaría%20obtener%20información%20sobre%20los%20productos%20de%20Puntos%20Fit%20Store" 
+                  href="https://wa.me/573169847703?text=Hola,%20me%20gustaría%20obtener%20información%20sobre%20los%20productos%20de%20Tienda%20Fit" 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors flex items-center gap-2"
@@ -141,7 +141,7 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-400 text-sm">
-              © 2026 Puntos Fit Store. Todos los derechos reservados.
+              © 2026 Tienda Fit. Todos los derechos reservados.
             </p>
             <div className="flex items-center space-x-6 text-sm">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">

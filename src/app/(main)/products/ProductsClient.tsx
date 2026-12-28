@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, useMemo, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Filter, SlidersHorizontal, X, Zap } from "lucide-react";
 import ProductGrid from "@/components/product/ProductGrid";
 import { featureFlags } from "@/config/featureFlags";
 import PuntosBalanceBanner from "@/components/layout/PuntosBalanceBanner";
+import { formatCurrency } from "@/lib/format";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getProducts, searchProducts, getProductsByCategory } from "@/data/products";
 import type { Product } from "@/types";
+
+const PRICE_STEP = 10000;
 
 const SIDEBAR_CATEGORIES = [
   { slug: "all", name: "Todos" },
@@ -26,7 +29,8 @@ function ProductsContent() {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || "all");
   const [sortBy, setSortBy] = useState<string>("featured");
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
+  // Precio máximo en pesos (null = sin límite)
+  const [maxPriceFilter, setMaxPriceFilter] = useState<number | null>(null);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -48,15 +52,15 @@ function ProductsContent() {
       if (categoryParam && categoryParam !== "all") {
         result = result.filter((p: Product) => p.category === categoryParam);
       }
-      result = result.filter(
-        (p: Product) => p.puntosFit >= priceRange[0] && p.puntosFit <= priceRange[1]
-      );
+      if (maxPriceFilter !== null) {
+        result = result.filter((p: Product) => Number(p.price) <= maxPriceFilter);
+      }
       switch (sortBy) {
         case "price-low":
-          result = [...result].sort((a, b) => a.puntosFit - b.puntosFit);
+          result = [...result].sort((a, b) => Number(a.price) - Number(b.price));
           break;
         case "price-high":
-          result = [...result].sort((a, b) => b.puntosFit - a.puntosFit);
+          result = [...result].sort((a, b) => Number(b.price) - Number(a.price));
           break;
         case "rating":
           result = [...result].sort((a, b) => b.rating - a.rating);
@@ -70,7 +74,12 @@ function ProductsContent() {
       setFilteredProducts(result);
     }
     applyFilters();
-  }, [allProducts, searchQuery, categoryParam, sortBy, priceRange]);
+  }, [allProducts, searchQuery, categoryParam, sortBy, maxPriceFilter]);
+
+  const priceSliderMax = useMemo(() => {
+    const highest = allProducts.reduce((max, p) => Math.max(max, Number(p.price) || 0), 0);
+    return Math.max(PRICE_STEP, Math.ceil(highest / PRICE_STEP) * PRICE_STEP);
+  }, [allProducts]);
 
   const getCategoryTitle = () => {
     if (searchQuery) return `"${searchQuery}"`;
@@ -203,23 +212,30 @@ function ProductsContent() {
                   </div>
                 </div>
 
-                {/* Points range */}
+                {/* Price range */}
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <Zap className="w-3 h-3 text-gray-600" />
-                    <span className="text-label text-gray-600">Puntos máx.</span>
+                    <span className="text-label text-gray-600">Precio máx.</span>
                   </div>
                   <input
                     type="range"
                     min="0"
-                    max="500"
-                    value={priceRange[1]}
-                    onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                    max={priceSliderMax}
+                    step={PRICE_STEP}
+                    value={maxPriceFilter ?? priceSliderMax}
+                    onChange={(e) => {
+                      const value = parseInt(e.target.value);
+                      setMaxPriceFilter(value >= priceSliderMax ? null : value);
+                    }}
+                    aria-label="Precio máximo"
                     className="w-full accent-primary"
                   />
                   <div className="flex items-center justify-between mt-2 text-[11px] text-gray-600">
-                    <span>{priceRange[0]}</span>
-                    <span className="text-primary font-medium">{priceRange[1]} pts</span>
+                    <span>{formatCurrency(0)}</span>
+                    <span className="text-primary font-medium">
+                      {formatCurrency(maxPriceFilter ?? priceSliderMax)}
+                    </span>
                   </div>
                 </div>
 
@@ -251,8 +267,8 @@ function ProductsContent() {
                 >
                   <option value="featured">Destacados</option>
                   <option value="newest">Más nuevos</option>
-                  <option value="price-low">Puntos: menor primero</option>
-                  <option value="price-high">Puntos: mayor primero</option>
+                  <option value="price-low">Precio: menor primero</option>
+                  <option value="price-high">Precio: mayor primero</option>
                   <option value="rating">Mejor valorados</option>
                 </select>
               </div>

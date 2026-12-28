@@ -57,7 +57,7 @@ export default async function HomePage({
           <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-24 md:py-32 w-full">
             <div className="max-w-3xl">
               <p className="text-eyebrow mb-6 animate-fade-in">
-                Sistema de puntos &mdash; Gym Connect
+                Tienda Fit &mdash; Gym Connect
               </p>
 
               <h1 className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.92] tracking-heading text-white uppercase mb-8 animate-slide-up">
@@ -70,9 +70,8 @@ export default async function HomePage({
               </h1>
 
               <p className="text-gray-400 text-base md:text-lg max-w-xl mb-10 leading-relaxed">
-                Cada entrenamiento acumula Puntos Fit. Canjéalos por
-                suplementos, ropa y accesorios que potencien tu rendimiento
-                —sin gastar un peso extra.
+                Suplementos, ropa y accesorios de calidad que potencian tu
+                rendimiento, con pago seguro y envío a domicilio.
               </p>
 
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
@@ -139,7 +138,7 @@ export default async function HomePage({
           <div className="flex animate-marquee whitespace-nowrap">
             {Array.from({ length: 8 }).map((_, i) => (
               <span key={i} className="text-[10px] tracking-eyebrow uppercase text-gray-600 px-8">
-                Suplementos de calidad&nbsp;&nbsp;·&nbsp;&nbsp;Puntos Fit&nbsp;&nbsp;·&nbsp;&nbsp;Gym Connect&nbsp;&nbsp;·&nbsp;&nbsp;Resultados reales
+                Suplementos de calidad&nbsp;&nbsp;·&nbsp;&nbsp;Tienda Fit&nbsp;&nbsp;·&nbsp;&nbsp;Gym Connect&nbsp;&nbsp;·&nbsp;&nbsp;Resultados reales
               </span>
             ))}
           </div>

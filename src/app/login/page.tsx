@@ -54,10 +54,10 @@ export default function LoginPage() {
           </Link>
           <div className="space-y-2">
             <h1 className="text-3xl font-bold text-white tracking-tight">
-              Puntos<span className="text-[#cee741]">Fit</span> Store
+              Tienda <span className="text-[#cee741]">Fit</span>
             </h1>
             <p className="text-gray-400 text-base">
-              Inicia sesión para canjear tus puntos
+              Inicia sesión para comprar tus suplementos
             </p>
             <div className="w-20 h-1.5 bg-[#cee741] mx-auto rounded-full mt-4" />
           </div>
@@ -219,7 +219,7 @@ export default function LoginPage() {
             </div>
           </div>
           <div className="text-center text-xs text-gray-600">
-            © 2026 PuntosFit Store · Todos los derechos reservados
+            © 2026 Tienda Fit · Todos los derechos reservados
           </div>
         </div>
       </div>

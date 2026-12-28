@@ -155,8 +155,8 @@ export default function CheckoutPage() {
 
     const message =
       paymentMethod === "puntos"
-        ? `¡Hola! Acaban de realizar un pedido en PuntosFit Store:%0A%0A${orderDetails}%0A%0A${pagoDetalle}%0A%0A¡Gracias!`
-        : `¡Hola! Acaban de realizar un pedido en PuntosFit Store:%0A%0A${orderDetails}%0A%0A${pagoDetalle}%0A%0APagará: ${tokensToUse} Puntos Fit y ${formatCurrency(splitAmount.dinero)} en Dinero.%0A%0A¡Gracias!`;
+        ? `¡Hola! Acaban de realizar un pedido en Tienda Fit:%0A%0A${orderDetails}%0A%0A${pagoDetalle}%0A%0A¡Gracias!`
+        : `¡Hola! Acaban de realizar un pedido en Tienda Fit:%0A%0A${orderDetails}%0A%0A${pagoDetalle}%0A%0APagará: ${tokensToUse} Puntos Fit y ${formatCurrency(splitAmount.dinero)} en Dinero.%0A%0A¡Gracias!`;
 
     window.open(`https://wa.me/573169847703?text=${message}`, "_blank");
     clearCart();
@@ -204,7 +204,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-gray-900">
-      {/* Global header so the user always sees their Puntos Fit balance */}
+      {/* Global header */}
       <HeaderClient />
 
       {/* Secondary checkout strip with the secure-payment hint */}
@@ -213,9 +213,9 @@ export default function CheckoutPage() {
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center space-x-2">
               <div className="w-10 h-10 bg-[#cee741] rounded-lg flex items-center justify-center">
-                <span className="text-gray-900 font-bold text-xl">PF</span>
+                <span className="text-gray-900 font-bold text-xl">TF</span>
               </div>
-              <span className="text-xl font-bold text-white">PuntosFit</span>
+              <span className="text-xl font-bold text-white">Tienda Fit</span>
             </Link>
             <div className="flex items-center gap-2 text-sm text-gray-400">
               <Lock className="w-4 h-4" />
@@ -426,7 +426,7 @@ export default function CheckoutPage() {
                         onChange={() => setPaymentMethod("dinero")}
                         className="accent-[#cee741]"
                       />
-                      <span>100% Dinero</span>
+                      <span>Pago en pesos (COP)</span>
                     </label>
                     {paymentMethod === "dinero" && (
                       <label className="flex items-start gap-3 cursor-pointer bg-gray-700/50 border border-gray-600 rounded-xl px-4 py-3 ml-6">

@@ -96,10 +96,10 @@ export default function HeaderClient({ serverUserData }: HeaderClientProps) {
               className="flex items-center gap-2.5 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:left-auto"
             >
               <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center flex-shrink-0">
-                <span className="font-display text-gray-900 text-sm leading-none">PF</span>
+                <span className="font-display text-gray-900 text-sm leading-none">TF</span>
               </div>
               <span className="font-display text-white tracking-widest text-base uppercase hidden sm:block">
-                Puntos Fit
+                Tienda Fit
               </span>
             </Link>
 
@@ -119,7 +119,7 @@ export default function HeaderClient({ serverUserData }: HeaderClientProps) {
               </nav>
 
               {/* Points badge */}
-              {isUserAuthenticated && (
+              {featureFlags.fitpointsPayment && isUserAuthenticated && (
                 <div className="hidden sm:flex items-center gap-1.5 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded-sm">
                   <Zap className="w-3 h-3 text-primary fill-primary" />
                   <span className="text-[11px] font-bold text-primary tracking-wide">
@@ -201,6 +201,7 @@ export default function HeaderClient({ serverUserData }: HeaderClientProps) {
               <div className="pt-4 space-y-4">
                 {isUserAuthenticated ? (
                   <>
+                    {featureFlags.fitpointsPayment && (
                     <div className="flex items-center gap-2 bg-primary/10 border border-primary/20 px-4 py-3 rounded-sm">
                       <Zap className="w-4 h-4 text-primary fill-primary" />
                       <span className="text-base font-bold text-primary">
@@ -210,6 +211,7 @@ export default function HeaderClient({ serverUserData }: HeaderClientProps) {
                         puntos disponibles
                       </span>
                     </div>
+                    )}
                     <button
                       onClick={() => { handleLogout(); setIsMenuOpen(false); }}
                       className="flex items-center gap-2 text-[11px] tracking-cta uppercase text-gray-500 hover:text-red-400 transition-colors"

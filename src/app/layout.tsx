@@ -19,9 +19,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Puntos Fit Store | Canjea tus puntos por suplementos de calidad",
+  title: "Tienda Fit | Suplementos de calidad para tu entrenamiento",
   description:
-    "Canjea tus puntos de Gym Connect por suplementos de calidad que impulsen tu transformación. Suplementos para ganar músculo, quemar grasa, dormir mejor y reducir el estrés.",
+    "Compra suplementos de calidad que impulsen tu transformación. Suplementos para ganar músculo, quemar grasa, dormir mejor y reducir el estrés.",
 };
 
 export default function RootLayout({
